@@ -60,7 +60,14 @@
   .install { max-width: 72ch; margin: 64px auto 0; text-align: left; color: var(--label); }
   pre { margin: 14px 0; padding: 16px 18px; overflow-x: auto; border-radius: 10px; background: var(--glow); color: var(--ink);
     box-shadow: 0 0 0 1px var(--ring); font: 13px/1.75 var(--mono); }
+  .line { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .line pre { flex: 1 1 auto; min-width: 0; margin: 0; }
+  .line button { flex: 0 0 auto; min-width: 84px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--ink);
+    color: var(--field); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .line button:hover { background: var(--press); }
   .needs { color: var(--soft); font-size: 13px; text-wrap: pretty; }
+  .needs code { font: 12px var(--mono); color: var(--label); }
+  .needs + .needs { margin-top: 10px; }
   .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; padding: 40px 0 30px; font-size: 13px; }
@@ -72,6 +79,7 @@
     nav { gap: 16px; }
     .install { margin-top: 44px; }
     pre { font-size: 11px; padding: 14px 12px; }
+    .line button { flex: 1 1 100%; }
     main { padding-top: 34px; }
     figure { width: 100%; margin-top: 30px; }
     video { border-radius: 8px; }
@@ -110,13 +118,18 @@
   </figure>
 
   <section class="install" aria-labelledby="install-line">
-    <p id="install-line">Today Briefy installs from its code. A one-line install is coming.</p>
-    <pre tabindex="0"><code>git clone https://github.com/briefydev/Briefy
-cd Briefy &amp;&amp; npm install &amp;&amp; npm run link
-briefy doctor</code></pre>
-    <p class="needs">It needs macOS, Linux or WSL2, with git, bun and Node 24 or newer, and one model: an agent CLI you are
-      signed in to, your own API key, or a local model. <a href="https://github.com/briefydev/Briefy#get-started">The README has the rest</a>.
-      <a href="mailto:vicky@briefy.sh?subject=Tell%20me%20when%20the%20one-line%20install%20is%20out">Get an email when the one-line install is out</a>.</p>
+    <p id="install-line">Install Briefy with one line. Paste it in a terminal.</p>
+    <div class="line">
+      <pre tabindex="0"><code id="line">curl -fsSL https://briefy.sh/install.sh | sh</code></pre>
+      <button type="button" id="copy" hidden>Copy</button>
+      <span id="copied" class="unseen" role="status"></span>
+    </div>
+    <p class="needs">The script checks the release's signature and the program's checksum, then puts <code>briefy</code> in
+      <code>~/.local/bin</code>. After that Briefy keeps itself up to date.
+      <a href="https://github.com/briefydev/Briefy/blob/main/scripts/install.sh">Read the script</a>.</p>
+    <p class="needs">It needs macOS, Linux or WSL2, with git, and one model: an agent CLI you are signed in to, your own API
+      key, or a local model. <a href="https://github.com/briefydev/Briefy#get-started">The README has the rest</a>, and
+      <a href="https://github.com/briefydev/Briefy/blob/main/docs/guide.md#install">the guide</a> shows how to run Briefy from its code.</p>
   </section>
 </main>
 
@@ -158,6 +171,23 @@ briefy doctor</code></pre>
     if (seen.isIntersecting) { if (wanted && film.paused) film.play().catch(() => {}); }
     else if (!film.paused) { hush(); film.pause(); }
   }, { threshold: 0.3 }).observe(film);
+})();
+
+// The copy button puts the install line on the clipboard and says so, on the button and to a screen reader. It shows
+// only in a browser that can copy; without it the line can still be selected by hand.
+(() => {
+  const button = document.getElementById('copy');
+  const line = document.getElementById('line');
+  const said = document.getElementById('copied');
+  if (!button || !line || !said || !navigator.clipboard) return;
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    navigator.clipboard.writeText(line.textContent.trim()).then(() => {
+      button.textContent = 'Copied';
+      said.textContent = 'The install line is copied.';
+      setTimeout(() => { button.textContent = 'Copy'; said.textContent = ''; }, 2000);
+    }).catch(() => {});
+  });
 })();
 </script>
 </body>
