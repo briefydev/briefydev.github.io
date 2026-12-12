@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root { color-scheme: dark light; --field: #211F1D; --glow: #2C2A27; --ink: #F3EEE2; --label: #CFC8B9; --soft: #A8A193; --gem: #FF4FA8;
-    --ring: rgba(243, 238, 226, .14); --lift: rgba(0, 0, 0, .7); --press: #DCD6C8; --still: url(film-dark.jpg); --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
+    --ring: rgba(243, 238, 226, .14); --lift: rgba(0, 0, 0, .7); --press: #DCD6C8; --still: url(film.jpg); --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
   @media (prefers-color-scheme: light) {
     :root { --field: #F3EEE2; --glow: #FBF8F1; --ink: #1F1E1D; --label: #4B4740; --soft: #6B655A;
       --ring: rgba(31, 30, 29, .16); --lift: rgba(74, 48, 24, .5); --press: #3A3835; --still: url(film.jpg); }
@@ -103,18 +103,15 @@
 
   <figure>
     <video id="film" controls muted playsinline loop preload="metadata" width="1920" height="1080"
-      aria-label="A 65-second film of one real Briefy run, cut for time. It has no sound." aria-describedby="film-words">
-      <source src="film-720.mp4" type="video/mp4" media="(prefers-color-scheme: light) and (max-width: 720px)">
-      <source src="film.mp4" type="video/mp4" media="(prefers-color-scheme: light)">
-      <source src="film-dark-720.mp4" type="video/mp4" media="(max-width: 720px)">
-      <source src="film-dark.mp4" type="video/mp4">
+      aria-label="A 61-second film of one real run of Briefy 0.1.8, cut for time. It has no sound." aria-describedby="film-words">
+      <source src="film-720.mp4" type="video/mp4" media="(max-width: 720px)">
+      <source src="film.mp4" type="video/mp4">
     </video>
-    <figcaption>One real run on a scratch Rust project, filmed from the real client and cut for time. Each part shows the
-      run's own clock and its playback speed.<span class="phone"> On a phone, play it full screen with the phone turned sideways.</span></figcaption>
-    <p id="film-words" class="unseen">In the film: a /plan line is typed. A planner writes a plan of three tasks. Each task runs
-      in its own git worktree. One task's agent is shown at work. The repository's own check runs: cargo test, 10 passed.
-      Another model reviews each change. The third task builds on the first two. The whole branch is checked against the
-      request and merged into main. A timeline shows the run: 4 minutes 46 seconds from the brief to merged.</p>
+    <figcaption>One real run of Briefy 0.1.8 on a scratch Rust project, filmed from the real client and cut for time.<span class="phone"> On a phone, play it full screen with the phone turned sideways.</span></figcaption>
+    <p id="film-words" class="unseen">In the film: Briefy 0.1.8 is installed with one line. A /plan line is typed, and Briefy
+      plans it as three tasks. The whole Briefy window shows the board and the workers while each task runs in its own
+      worktree. A second agent reviews each task, then the whole branch is checked and merged into main. The git log shows
+      four tasks merged.</p>
   </figure>
 
   <section class="install" aria-labelledby="install-line">
@@ -140,21 +137,20 @@
 </footer>
 
 <script>
-// The film has a dark and a light copy, and a smaller copy of each for phones. The page plays the one that fits the
-// device, and changes copy if the device changes between dark and light. The film starts by itself only for people
+// The film has one copy for both colour schemes, and a smaller copy for phones. The page plays the one that fits the
+// device. The film starts by itself only for people
 // who have not asked their device for less motion; it stops when it leaves the screen, and it stays stopped once the
 // visitor pauses it.
 (() => {
   const film = document.getElementById('film');
   if (!film || !window.matchMedia) return;
-  const light = matchMedia('(prefers-color-scheme: light)');
   const small = matchMedia('(max-width: 720px)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let wanted = !calm.matches;
   let quietUntil = 0;
   const hush = () => { quietUntil = performance.now() + 400; };
   const fit = () => {
-    const file = `film${light.matches ? '' : '-dark'}${small.matches ? '-720' : ''}.mp4`;
+    const file = `film${small.matches ? '-720' : ''}.mp4`;
     if (film.currentSrc.endsWith(`/${file}`)) return;
     const at = film.currentTime;
     const going = !film.paused;
@@ -163,7 +159,6 @@
     film.addEventListener('loadedmetadata', () => { if (at > 0) film.currentTime = at; if (going) film.play().catch(() => {}); }, { once: true });
   };
   fit();
-  light.addEventListener('change', fit);
   film.addEventListener('pause', () => { if (performance.now() > quietUntil) wanted = false; });
   film.addEventListener('play', () => { wanted = true; });
   if (!('IntersectionObserver' in window)) return;
