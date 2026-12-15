@@ -135,7 +135,7 @@ esac
 # Folders named for this run are named for every later one too (`src/core/versions.ts layoutOf` reads the same two):
 # without them a running briefy does not know this copy as an install of this script's, and only says a newer release.
 [ -z "${BRIEFY_BIN_DIR:-}${BRIEFY_DATA_DIR:-}" ] || echo 'BRIEFY_BIN_DIR and BRIEFY_DATA_DIR placed this install: keep them set where briefy runs, or it only tells you of a newer release instead of installing it.'
-# What this copy does from now on without being asked (`src/harness/update-notice.ts`), and the two settings that
+# What this copy does from now on without being asked (`src/clients/update-notice.ts`), and the two settings that
 # change it (`update` in `src/core/config.ts`). No command or switch sets them, so the file is what is named.
 echo 'briefy checks for a newer release once a day and installs it by itself: it restarts between agent turns, or after two minutes if they are still going.'
 echo 'To get only a notice instead, put "update": { "auto": false } in ~/.briefy/config.json; "update": { "check": false } turns the check off.'

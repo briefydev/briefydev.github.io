@@ -1,9 +1,9 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "files": {
-    "darwin-arm64": { "url": "https://github.com/briefydev/Briefy/releases/download/v0.2.0/briefy-darwin-arm64", "sha256": "d9c1180c932c919b4b5f489feb4fce90d012967452059d4d1f2a43793e8dac59" },
-    "darwin-x64": { "url": "https://github.com/briefydev/Briefy/releases/download/v0.2.0/briefy-darwin-x64", "sha256": "a16142aa22e8a986453e6e79f7f91ee920e939bdb36c47251bed7dcdfd0fbf74" },
-    "linux-arm64": { "url": "https://github.com/briefydev/Briefy/releases/download/v0.2.0/briefy-linux-arm64", "sha256": "06348dddf61a0169d5ff86c544add64abf0635a841fcc38fed6a384a5e294cff" },
-    "linux-x64": { "url": "https://github.com/briefydev/Briefy/releases/download/v0.2.0/briefy-linux-x64", "sha256": "5ae421726a1ef233dcf3f6bb10a4c700267a83ce6014a1811b0c4a67eb763a16" }
+    "darwin-arm64": { "url": "https://github.com/briefydev/Briefy/releases/download/v0.2.1/briefy-darwin-arm64", "sha256": "6431d61861eb4811db33d52d4877b36d9c8e3ac63e4ee2105af57e1078784b5e" },
+    "darwin-x64": { "url": "https://github.com/briefydev/Briefy/releases/download/v0.2.1/briefy-darwin-x64", "sha256": "e84a5fa510301c169fbce4179d1e368f3cc6bcc4cce497e798f7a60601b7a43b" },
+    "linux-arm64": { "url": "https://github.com/briefydev/Briefy/releases/download/v0.2.1/briefy-linux-arm64", "sha256": "8dd5f390e26826620f3fefd4a09ffc27c861b4d34f2cf26d44eed31b3edbf05a" },
+    "linux-x64": { "url": "https://github.com/briefydev/Briefy/releases/download/v0.2.1/briefy-linux-x64", "sha256": "3e9e7e2f0323c37035bc53c53766d1ebe1201d3ad1f690a6e04b21f9a2139f7a" }
   }
 }
