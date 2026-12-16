@@ -1,9 +1,9 @@
 {
-  "version": "0.3.1",
+  "version": "0.3.2",
   "files": {
-    "darwin-arm64": { "url": "https://github.com/briefydev/Briefy/releases/download/v0.3.1/briefy-darwin-arm64", "sha256": "b03b3decc88555a180bb70aaf8f814762632cf614fe8c127ec9a214519a02082" },
-    "darwin-x64": { "url": "https://github.com/briefydev/Briefy/releases/download/v0.3.1/briefy-darwin-x64", "sha256": "a698f4dc018dac750fbbd05f7def3d83f76705d27869217e1162aa9a8f393e0f" },
-    "linux-arm64": { "url": "https://github.com/briefydev/Briefy/releases/download/v0.3.1/briefy-linux-arm64", "sha256": "e39afe1f41e75c87f671137a3726e3c1d974c31394abffc4dc9a8580c9b65556" },
-    "linux-x64": { "url": "https://github.com/briefydev/Briefy/releases/download/v0.3.1/briefy-linux-x64", "sha256": "bf9caf6b0fcf57354da4373d413ab6a97ec1be7f5e8db9c80a8f4fc1107a88bc" }
+    "darwin-arm64": { "url": "https://dl.briefy.sh/v0.3.2/briefy-darwin-arm64", "sha256": "30629eef81edce8b349c869897542d2260c0eac7a17eb698ad6f859f99095f51", "gz": "https://dl.briefy.sh/v0.3.2/briefy-darwin-arm64.gz", "gzSha256": "ee492876a65bd1f32eabb51f484bcc359d13df3e1596910d5f2fef64bb06fd60", "backup": "https://github.com/briefydev/Briefy/releases/download/v0.3.2/briefy-darwin-arm64" },
+    "darwin-x64": { "url": "https://dl.briefy.sh/v0.3.2/briefy-darwin-x64", "sha256": "7f32d885672b7643dec9d4dcab48b5954023e1292f91810a880d1dbb1b074a47", "gz": "https://dl.briefy.sh/v0.3.2/briefy-darwin-x64.gz", "gzSha256": "a54edb398f560fc53cc5e87c75c94fa68e5cf9dab9350b6481efccfecff27a19", "backup": "https://github.com/briefydev/Briefy/releases/download/v0.3.2/briefy-darwin-x64" },
+    "linux-arm64": { "url": "https://dl.briefy.sh/v0.3.2/briefy-linux-arm64", "sha256": "a5fff6fcb84c9df983e0b905afdcec6f7f7e9b3ef153b1747d0cbca99b3f1fec", "gz": "https://dl.briefy.sh/v0.3.2/briefy-linux-arm64.gz", "gzSha256": "a03e6725cf74992748289ef93816d1f5179f7f94d88c1b863d5118ec00ffc6a0", "backup": "https://github.com/briefydev/Briefy/releases/download/v0.3.2/briefy-linux-arm64" },
+    "linux-x64": { "url": "https://dl.briefy.sh/v0.3.2/briefy-linux-x64", "sha256": "af2743a916d1d4b9d03096f7d16da1df23f010d060028443d7b324a71c9db457", "gz": "https://dl.briefy.sh/v0.3.2/briefy-linux-x64.gz", "gzSha256": "03817a6e5fae9745bbc817d624786eff04c59a3c377927d3fd6f1e676108aab8", "backup": "https://github.com/briefydev/Briefy/releases/download/v0.3.2/briefy-linux-x64" }
   }
 }

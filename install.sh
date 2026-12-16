@@ -53,6 +53,32 @@ refuse() {
 fetch() {
   if command -v curl >/dev/null; then curl -fsSL "$1" -o "$2"; else wget -qO "$2" "$1"; fi
 }
+# The binary, over a line that is slow or breaks: no limit on the whole, a connection that brings nothing for a minute is
+# dropped, and the next goes on from the byte the file ends at. Five in a row that bring nothing end it.
+fetch_on() {
+  bar=-s
+  [ ! -t 2 ] || bar=--progress-bar
+  empty=0
+  while [ "$empty" -lt 5 ]; do
+    had=$(wc -c 2> /dev/null < "$2" || echo 0)
+    code=0
+    if command -v curl >/dev/null; then
+      curl -fSL "$bar" --connect-timeout 30 --speed-limit 1 --speed-time 60 -C - "$1" -o "$2" || code=$?
+    else
+      wget -q -c -T 60 -O "$2" "$1" || code=$?
+    fi
+    [ "$code" -ne 0 ] || return 0
+    # 22: the server refused it; 33: it cannot go on from the middle; 37: no such file on this machine.
+    case "$code" in
+      22 | 37) return 1 ;;
+      33) rm -f "$2" ;;
+    esac
+    now=$(wc -c 2> /dev/null < "$2" || echo 0)
+    if [ "$now" -gt "$had" ]; then empty=0; else empty=$((empty + 1)); fi
+    sleep 2
+  done
+  return 1
+}
 sum() {
   if command -v sha256sum >/dev/null; then sha256sum "$1"; else shasum -a 256 "$1"; fi
 }
@@ -89,13 +115,35 @@ line=$(grep "\"$platform\":" "$tmp/latest.json" || true)
 url=$(field "$line" url)
 want=$(field "$line" sha256)
 [ -n "$url" ] && [ -n "$want" ] || refuse "release $version has no binary for $platform"
+# The gzipped copy where the release has one: under half the bytes.
+packed=$(field "$line" gz)
+packed_sum=$(field "$line" gzSha256)
+# Where the same files are too, for when the first place does not answer.
+second=$(field "$line" backup)
+if [ -n "$packed" ] && [ -n "$packed_sum" ] && command -v gunzip >/dev/null; then
+  url=$packed
+  [ -z "$second" ] || second=$second.gz
+else packed=''; fi
 case "$url" in
   *://*) ;;
   *) url="$base/$url" ;;
 esac
 
+binary_into() {
+  fetch_on "$url" "$1" && return 0
+  [ -n "$second" ] || return 1
+  echo "$url did not answer: fetching from $second"
+  fetch_on "$second" "$1"
+}
 echo "fetching briefy $version for $platform"
-fetch "$url" "$tmp/briefy" || refuse "briefy $version for $platform did not download from $url"
+if [ -n "$packed" ]; then
+  binary_into "$tmp/briefy.gz" || refuse "briefy $version for $platform did not download from $url"
+  got=$(sum "$tmp/briefy.gz" | cut -d ' ' -f 1)
+  [ "$packed_sum" = "$got" ] || refuse "the checksum of briefy $version for $platform, gzipped, does not match the signed one (got $got, signed $packed_sum)"
+  gunzip -c "$tmp/briefy.gz" > "$tmp/briefy" || refuse "briefy $version for $platform did not unpack"
+else
+  binary_into "$tmp/briefy" || refuse "briefy $version for $platform did not download from $url"
+fi
 got=$(sum "$tmp/briefy" | cut -d ' ' -f 1)
 [ "$want" = "$got" ] || refuse "the checksum of briefy $version for $platform does not match the signed one (got $got, signed $want)"
 
