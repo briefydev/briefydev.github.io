@@ -185,7 +185,7 @@ esac
 [ -z "${BRIEFY_BIN_DIR:-}${BRIEFY_DATA_DIR:-}" ] || echo 'BRIEFY_BIN_DIR and BRIEFY_DATA_DIR placed this install: keep them set where briefy runs, or it only tells you of a newer release instead of installing it.'
 # What this copy does from now on without being asked (`src/clients/update-notice.ts`), and the two settings that
 # change it (`update` in `src/core/config.ts`). No command or switch sets them, so the file is what is named.
-echo 'briefy checks for a newer release once a day and installs it by itself: it restarts between agent turns, or after two minutes if they are still going.'
+echo 'briefy checks for a newer release each time you open it and every hour, and installs it by itself: it restarts between agent turns, or after two minutes if they are still going.'
 echo 'To get only a notice instead, put "update": { "auto": false } in ~/.briefy/config.json; "update": { "check": false } turns the check off.'
 # The doctor, briefly: what is missing, or that it is ready and the one step after it. It exits 1 when something
 # is missing; the install itself has succeeded. `briefy doctor` lists everything.
