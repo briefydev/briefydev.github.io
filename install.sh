@@ -171,6 +171,11 @@ fi
 ln -s "$home/briefy" "$dir/briefy.$$.next"
 mv -f "$dir/briefy.$$.next" "$dir/briefy"
 echo "installed $dir/briefy — briefy $("$dir/briefy" --version)"
+# A daemon still on the old build moves to this one at its next safe moment, so no window keeps talking to it.
+if [ -S "${BRIEFY_HOME:-$HOME/.briefy}/briefy.sock" ]; then
+  nohup "$dir/briefy" restart --if-no-card > /dev/null 2>&1 &
+  echo "asked the briefy already running to restart on $version once its agents are between turns and no card waits; briefy restart does it now"
+fi
 case ":$PATH:" in
   *":$dir:"*)
     # On the PATH, and still not what a typed `briefy` runs where another copy comes first: a checkout's link, an
