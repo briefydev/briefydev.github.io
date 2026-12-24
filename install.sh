@@ -171,10 +171,29 @@ fi
 ln -s "$home/briefy" "$dir/briefy.$$.next"
 mv -f "$dir/briefy.$$.next" "$dir/briefy"
 echo "installed $dir/briefy — briefy $("$dir/briefy" --version)"
-# A daemon still on the old build moves to this one at its next safe moment, so no window keeps talking to it.
+# A daemon still on the old build moves to this one at its next safe moment, so no window keeps talking to it. The
+# daemon answers the ask at once: a no ends the command, and is shown with the command that restarts now; a yes leaves
+# it waiting on the agents, which it says as its first line (`stop.ts`). Any other word is its last, so its end is
+# waited for. What it says after this script has gone is kept.
 if [ -S "${BRIEFY_HOME:-$HOME/.briefy}/briefy.sock" ]; then
-  nohup "$dir/briefy" restart --if-no-card > /dev/null 2>&1 &
-  echo "asked the briefy already running to restart on $version once its agents are between turns and no card waits; briefy restart does it now"
+  said="$data/restart.log"
+  : > "$said"
+  nohup "$dir/briefy" restart --if-no-card > "$said" 2>&1 &
+  asked=$!
+  looks=0
+  while kill -0 "$asked" 2> /dev/null && ! grep -q '^waiting for ' "$said" && [ "$looks" -lt 5 ]; do
+    sleep 1
+    looks=$((looks + 1))
+  done
+  if kill -0 "$asked" 2> /dev/null; then
+    echo "asked the briefy already running to restart on $version once its agents are between turns and no card waits; briefy restart does it now"
+    echo "what that restart says is kept in $said"
+  elif wait "$asked"; then
+    echo "restarted the briefy already running on $version"
+  else
+    why=$(tail -n 1 "$said")
+    echo "the briefy already running did not restart on $version — ${why:-it gave no reason}; briefy restart does it now"
+  fi
 fi
 case ":$PATH:" in
   *":$dir:"*)
