@@ -3,11 +3,11 @@
 #
 #     curl -fsSL https://briefy.sh/install.sh | sh
 #
-# The release's `latest.json` is read and its signature checked with `ssh-keygen -Y verify` against the release key
-# below, or its backup — the ones the binary carries too (`src/core/release-sig.ts`) — then this platform's binary is
-# fetched and its sha256 matched to the signed one. It is laid out as agent CLIs lay out their own (2026-10-13):
+# The release's `latest.json` is read from where it is published, or else from the site, and its signature checked with
+# `ssh-keygen -Y verify` against the release key below, or its backup — the ones the binary carries too
+# (`src/core/release-sig.ts`) — then this platform's binary is fetched and its sha256 matched to the signed one. It is laid out as agent CLIs lay out their own (2026-10-13):
 # `~/.local/share/briefy/versions/<v>/briefy`, and `~/.local/bin/briefy` a link to it; from then on the binary
-# updates itself (`src/harness/self-update.ts`), which this script says, with what turns that off. Then
+# updates itself (`src/clients/self-update.ts`), which this script says, with what turns that off. Then
 # `briefy doctor --brief` runs once — so the first thing you read is what is ready and what is missing. Nothing else
 # is installed: no runtime, no package; the binary is both (D18).
 # `BRIEFY_BIN_DIR` and `BRIEFY_DATA_DIR` say where; `BRIEFY_RELEASE` names another release folder or a `file://`
@@ -53,6 +53,17 @@ refuse() {
 fetch() {
   if command -v curl >/dev/null; then curl -fsSL "$1" -o "$2"; else wget -qO "$2" "$1"; fi
 }
+# The same signed files in the repository the site is published from. Asked first, since the site can hand out a copy ten
+# minutes old: just after a release, that is the one before it. A release folder of your own is read alone.
+PUBLISHED=https://api.github.com/repos/briefydev/briefydev.github.io/contents
+fetch_published() {
+  as_file='Accept: application/vnd.github.raw+json'
+  if command -v curl >/dev/null; then curl -fsSL --max-time 10 -H "$as_file" "$PUBLISHED/$1" -o "$tmp/$1"
+  else wget -q -T 10 --header "$as_file" -O "$tmp/$1" "$PUBLISHED/$1"; fi 2> /dev/null
+}
+signed() {
+  ssh-keygen -Y verify -f "$tmp/signers" -I "$NAMESPACE" -n "$NAMESPACE" -s "$tmp/latest.json.sig" < "$tmp/latest.json" > /dev/null 2>&1
+}
 # The binary, over a line that is slow or breaks: no limit on the whole, a connection that brings nothing for a minute is
 # dropped, and the next goes on from the byte the file ends at. Five in a row that bring nothing end it.
 fetch_on() {
@@ -97,20 +108,26 @@ case "$(ssh-keygen -Y verify < /dev/null 2>&1 || true)" in
   *usage:*) refuse "ssh-keygen on this machine is too old to check the release's signature — that takes OpenSSH 8.1 or newer; update OpenSSH and run this again" ;;
 esac
 
-# A fetch that fails is said in a sentence of this script's: left to `set -e`, the last word was the fetcher's own
-# bare line (a 404), which names no release and does not say that nothing was installed.
-echo "fetching $base/latest.json"
-fetch "$base/latest.json" "$tmp/latest.json" || refuse "$base/latest.json did not download — no release is published there yet, or the network is down"
-fetch "$base/latest.json.sig" "$tmp/latest.json.sig" || refuse "$base/latest.json.sig, the release's signature, did not download"
 echo "$NAMESPACE $key" > "$tmp/signers"
 [ -z "$backup" ] || echo "$NAMESPACE $backup" >> "$tmp/signers"
-ssh-keygen -Y verify -f "$tmp/signers" -I "$NAMESPACE" -n "$NAMESPACE" -s "$tmp/latest.json.sig" < "$tmp/latest.json" > /dev/null 2>&1 ||
-  refuse "latest.json is not signed by Briefy's release key"
+# A fetch that fails is said in a sentence of this script's: left to `set -e`, the last word was the fetcher's own
+# bare line (a 404), which names no release and does not say that nothing was installed.
+doubt=''
+if [ -z "${BRIEFY_RELEASE:-}" ] && fetch_published latest.json && fetch_published latest.json.sig && signed; then
+  echo "read the newest release from GitHub, where it is published"
+else
+  [ -n "${BRIEFY_RELEASE:-}" ] || doubt=yes
+  echo "fetching $base/latest.json"
+  fetch "$base/latest.json" "$tmp/latest.json" || refuse "$base/latest.json did not download — no release is published there yet, or the network is down"
+  fetch "$base/latest.json.sig" "$tmp/latest.json.sig" || refuse "$base/latest.json.sig, the release's signature, did not download"
+  signed || refuse "latest.json is not signed by Briefy's release key"
+fi
 
 version=$(field "$(cat "$tmp/latest.json")" version)
 case "$version" in
   '' | *[!0-9A-Za-z.-]*) refuse "latest.json names no version" ;;
 esac
+[ -z "$doubt" ] || echo "$base names briefy $version, and its answer can be ten minutes old; GitHub, where it is published, could not be read, so a newer release may be out"
 line=$(grep "\"$platform\":" "$tmp/latest.json" || true)
 url=$(field "$line" url)
 want=$(field "$line" sha256)
