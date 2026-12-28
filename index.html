@@ -52,8 +52,8 @@
   .soon a { border: 0; background: var(--ink); color: var(--field); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
   .soon a:hover { background: var(--press); }
 
-  figure { margin: 38px auto 0; width: min(100%, max(880px, calc((100svh - 440px) * 16 / 9))); }
-  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px;
+  figure { margin: 38px auto 0; width: min(100%, max(880px, calc((100svh - 440px) * 16 / 10))); }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 12px;
     background: var(--still) center / cover no-repeat var(--field); box-shadow: 0 0 0 1px var(--ring), 0 40px 80px -40px var(--lift); }
   figcaption { margin-top: 16px; color: var(--soft); font-size: 13px; text-wrap: pretty; }
   .phone { display: none; }
@@ -104,17 +104,17 @@
   <p class="soon">Open source. <a href="https://github.com/briefydev/Briefy">Get it on GitHub</a></p>
 
   <figure>
-    <video id="film" controls muted playsinline loop preload="metadata" width="1920" height="1080"
-      aria-label="A 54-second film of one real run of Briefy, cut for time. It has no sound." aria-describedby="film-words">
+    <video id="film" controls muted playsinline loop preload="metadata" width="1920" height="1200"
+      aria-label="A 51-second film of one real run of Briefy, cut for time. It has music and no speech, and starts muted." aria-describedby="film-words">
       <source src="film-720.mp4" type="video/mp4" media="(max-width: 720px)">
       <source src="film.mp4" type="video/mp4">
     </video>
-    <figcaption>One real run of Briefy on a small practice project, recorded from the real client and cut for time. Real models did the work.<span class="phone"> On a phone, play it full screen with the phone turned sideways.</span></figcaption>
-    <p id="film-words" class="unseen">In the film: one line is typed into Briefy, and it plans the work as four tasks. Three
-      agents build side by side in their own worktrees. Then an agent is opened by hand: /agents is typed, Claude Code is
-      picked from the list, and it opens in its own tab and answers. Sixteen agent CLIs are named. Another model reviews
-      each task, the project's tests run, and the branch is merged into main. The finished app opens: a moving solar
-      system, where a click on Saturn shows a card about it.</p>
+    <figcaption>One real run of Briefy on a small practice project, recorded from the real client and cut for time. Real models did the work. The code is what the agents wrote, set larger to be read.<span class="phone"> On a phone, play it full screen with the phone turned sideways.</span></figcaption>
+    <p id="film-words" class="unseen">In the film: one line is typed into Briefy, and Codex splits the work into three jobs.
+      Three Claude agents write the code at the same time. One reports that it is done, and the reviewer, another Claude,
+      finds a real bug in its code. The job goes back by itself, the same agent fixes it, the fixes pass their check,
+      and the work is merged. Then Claude Code is opened by hand in its own tab. It is asked for one more change, every
+      line it changes is shown, and it reports that the change is tested and committed.</p>
   </figure>
 
   <section class="install" aria-labelledby="install-line">
