@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefy browser extension: privacy</title>
+<meta name="description" content="What the Briefy browser extension reads, where it goes and what is kept.">
+<link rel="canonical" href="https://briefy.sh/privacy">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: dark light; --field: #211F1D; --glow: #2C2A27; --ink: #F3EEE2; --label: #CFC8B9; --soft: #A8A193; --gem: #FF4FA8;
+    --ring: rgba(243, 238, 226, .14); --lift: rgba(0, 0, 0, .7); --press: #DCD6C8; --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
+  @media (prefers-color-scheme: light) {
+    :root { --field: #F3EEE2; --glow: #FBF8F1; --ink: #1F1E1D; --label: #4B4740; --soft: #6B655A;
+      --ring: rgba(31, 30, 29, .16); --lift: rgba(74, 48, 24, .5); --press: #3A3835; }
+  }
+  * { margin: 0; box-sizing: border-box; }
+  html { background: var(--field); }
+  body { min-height: 100svh; display: flex; flex-direction: column; color: var(--ink); font: 15px/1.6 var(--mono);
+    background: radial-gradient(1100px 620px at 50% 0, var(--glow), var(--field) 72%) no-repeat var(--field);
+    padding: 0 28px; -webkit-text-size-adjust: 100%; }
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gem); }
+  a:hover { border-bottom-width: 2px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
+
+  header, main, footer { width: 100%; max-width: 74ch; margin-inline: auto; }
+  header { padding: 26px 0 0; }
+  header a { display: inline-block; border: 0; }
+  header svg { display: block; height: 26px; width: auto; }
+  main { flex: 1; padding: 44px 0 0; color: var(--label); overflow-wrap: break-word; }
+  h1, h2 { color: var(--ink); font-weight: 600; line-height: 1.3; text-wrap: balance; }
+  h1 { font-size: 24px; letter-spacing: -0.03em; }
+  h2 { margin-top: 36px; font-size: 16px; }
+  p, ul { margin-top: 12px; text-wrap: pretty; }
+  ul { padding-left: 20px; }
+  li + li { margin-top: 8px; }
+  code { font: inherit; color: var(--ink); }
+  footer { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 48px 0 30px; font-size: 13px; }
+  @media (max-width: 720px) { body { padding: 0 16px; font-size: 14px; } main { padding-top: 34px; } }
+</style>
+</head>
+<body>
+<header>
+  <a href="/" aria-label="Briefy, home">
+  <svg role="img" aria-label="Briefy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5275 1210"><g transform="translate(120 920) scale(1 -1)"><g fill="currentColor"><path transform="translate(0 0)" d="M438.2857666015625 -16Q388.9888318292026 -16 347.4515997524919 5.0Q305.91436767578125 26 287.1429443359375 60H249.71435546875V0H87.7142333984375V848H249.71435546875V554.857177734375H287.1429443359375Q306.1929397583008 589.857177734375 347.4679298400879 610.357177734375Q388.742919921875 630.857177734375 438.2857666015625 630.857177734375Q519.8785899495844 630.857177734375 581.3250371622921 590.6143188476562Q642.771484375 550.3714599609375 677.0143432617188 477.62395155573466Q711.2572021484375 404.8764431505318 711.2572021484375 307.53822767878154Q711.2572021484375 210.20001220703125 677.0143432617188 137.34286499023438Q642.771484375 64.4857177734375 581.3250371622921 24.24285888671875Q519.8785899495844 -16 438.2857666015625 -16ZM396 129.60009765625Q469.5999755859375 129.60009765625 511.6571044921875 177.4485554356729Q553.7142333984375 225.29701321509577 553.7142333984375 307.56278273059473Q553.7142333984375 389.82855224609375 511.6571044921875 437.5428161621094Q469.5999755859375 485.257080078125 396 485.257080078125Q322.4000244140625 485.257080078125 280.3428955078125 437.4086222987021Q238.2857666015625 389.5601645192792 238.2857666015625 307.29439500378027Q238.2857666015625 225.02862548828125 280.3428955078125 177.31436157226562Q322.4000244140625 129.60009765625 396 129.60009765625Z"/><path transform="translate(750 0)" d="M85.142822265625 614.857177734375H358.4000244140625V558.4571533203125H395.82861328125Q415.08575439453125 594.4000244140625 451.9286193847656 614.1143188476562Q488.771484375 633.82861328125 534.742919921875 633.82861328125Q614.742919921875 633.82861328125 656.2857666015625 573.2857360839844Q697.82861328125 512.7428588867188 697.82861328125 396.228515625V310.28564453125H533.314208984375V381.7142333984375Q533.314208984375 479.314208984375 458.60899112099094 479.314208984375Q412.5142822265625 479.314208984375 390.20001220703125 437.49993896484375Q367.8857421875 395.6856689453125 367.8857421875 309.5999755859375V145.60009765625H564V0H97.7142333984375V145.60009765625H211.8284912109375V469.257080078125H85.142822265625Z"/><path transform="translate(1500 0)" d="M136.42852783203125 614.857177734375H494.71435546875V145.60009765625H691.0000610351562V0H136.42852783203125V145.60009765625H332.7142333984375V469.257080078125H136.42852783203125ZM405.71429443359375 692Q354.31427001953125 692.0 326.35711669921875 716.0142939640925Q298.39996337890625 740.0285879281851 298.39996337890625 783.3714599609375Q298.39996337890625 826.7143319936899 326.35711669921875 850.7286259577825Q354.31427001953125 874.742919921875 405.71429443359375 874.742919921875Q457.11431884765625 874.742919921875 485.07147216796875 850.7286259577825Q513.0286254882812 826.7143319936899 513.0286254882812 783.3714599609375Q513.0286254882812 740.0285879281851 485.07147216796875 716.0142939640925Q457.11431884765625 692.0 405.71429443359375 692Z"/><path transform="translate(2250 0)" d="M207.2857666015625 372.4000244140625H583.5142822265625L533.8856811523438 310.94287109375Q533.8856811523438 400.05712890625 496.84283447265625 446.88568115234375Q459.79998779296875 493.7142333984375 386.5142822265625 493.7142333984375Q312.914306640625 493.7142333984375 273.08575439453125 444.642822265625Q233.2572021484375 395.5714111328125 233.2572021484375 310.94287109375Q233.2572021484375 220.05718994140625 272.3428955078125 170.60006713867188Q311.4285888671875 121.1429443359375 390.5142822265625 121.1429443359375Q435.37139892578125 121.1429443359375 469.95709228515625 139.71435546875Q504.54278564453125 158.2857666015625 528.3427734375 191.4285888671875H691.771484375Q669.3428955078125 125.4857177734375 625.3857421875 78.25714111328125Q581.4285888671875 31.028564453125 520.3428649902344 6.028564453125Q459.25714111328125 -18.971435546875 386.05712890625 -18.971435546875Q291.5999755859375 -18.971435546875 222.01425170898438 21.142852783203125Q152.42852783203125 61.25714111328125 114.32852172851562 135.11428833007812Q76.228515625 208.971435546875 76.228515625 310.94287109375Q76.228515625 407.914306640625 115.57138061523438 480.3857421875Q154.91424560546875 552.857177734375 224.74282836914062 593.3428955078125Q294.5714111328125 633.82861328125 386.5142822265625 633.82861328125Q475.68572998046875 633.82861328125 541.0000305175781 594.9714660644531Q606.3143310546875 556.1143188476562 641.9000549316406 484.0143127441406Q677.4857788085938 411.914306640625 677.4857788085938 311.4571533203125Q677.4857788085938 296.74285888671875 676.242919921875 281.78570556640625Q675.0000610351562 266.82855224609375 673.2572021484375 255.085693359375H207.2857666015625Z"/><path transform="translate(3000 0)" d="M422.00006103515625 0H259.99993896484375V469.257080078125H117.7142333984375V614.857177734375H259.99993896484375V644.6285400390625Q259.99993896484375 751.2857055664062 323.7999572753906 809.1285705566406Q387.5999755859375 866.971435546875 503.94287109375 866.971435546875Q613.800048828125 866.971435546875 677.3572082519531 816.8857116699219Q740.9143676757812 766.7999877929688 747.6572265625 675.142822265625H592.17138671875Q580.6285400390625 701.9713745117188 558.9428405761719 714.8999328613281Q537.2571411132812 727.8284912109375 503.94287109375 727.8284912109375Q463.3714599609375 727.8284912109375 442.6857604980469 706.3713684082031Q422.00006103515625 684.9142456054688 422.00006103515625 642.05712890625V614.857177734375H672.2857666015625V469.257080078125H422.00006103515625Z"/><path transform="translate(3750 0)" d="M46.7427978515625 614.857177734375H215.2857666015625L376.914306640625 173.771484375H472.2000732421875L435.48577880859375 50H255.7999267578125ZM708.2286376953125 614.857177734375 498.9144287109375 -64.45709228515625Q474.68585205078125 -140.31427001953125 424.514404296875 -179.64285278320312Q374.34295654296875 -218.971435546875 301.02862548828125 -218.971435546875Q209.8857421875 -218.971435546875 158.05715942382812 -170.528564453125Q106.22857666015625 -122.085693359375 96.5142822265625 -28.228515625H241.82867431640625Q252.1143798828125 -56.28564453125 265.2715148925781 -69.05706787109375Q278.42864990234375 -81.8284912109375 299.48577880859375 -81.8284912109375Q320.02862548828125 -81.8284912109375 333.300048828125 -67.19992065429688Q346.57147216796875 -52.57135009765625 357.3428955078125 -20.7999267578125L552.3999633789062 614.857177734375Z"/></g><rect x="4570" y="-170" width="465" height="970" rx="28" fill="#FF4FA8"/></g></svg>
+  </a>
+</header>
+
+<main>
+  <h1>Briefy browser extension: privacy</h1>
+  <p>Last changed: 29 December 2026. This page describes version 0.6.2 and later.</p>
+  <p>The Briefy extension lets the Briefy program on your own computer read and use web pages for you, in your browser, signed in as you. It does nothing without that program, and it does not connect or read pages for Briefy until you agree on its first page. If it was connected before version 0.6.2, it stays connected and does not ask.</p>
+  <h2>In short</h2>
+  <ul>
+    <li>The extension talks to the Briefy program on your computer. It sends nothing to a server of ours.</li>
+    <li>When Briefy works on a page, what it reads there goes to the AI provider you chose, so the AI can answer.</li>
+    <li>We do not receive your pages in a form we can read. We do not sell data.</li>
+    <li>There is no tracking and there are no ads.</li>
+  </ul>
+  <h2>What the extension reads</h2>
+  <ul>
+    <li>While it is connected: how many tabs are open, their numbers and windows, which of them are Briefy's, whether the window is in front, your browser's name and the extension's version. Not the addresses or titles of your other tabs.</li>
+    <li>In tabs Briefy works in: the address, title, text, tables, links, buttons and what is written in fields; pictures of the page; error messages; dialogs; the address, status and type of the page's requests, not their content. This lasts until Briefy's work there is over, and includes tabs that the page opens. Files saved during that time are reported with their address, name and place, which can include one you save yourself.</li>
+    <li>Code that an agent runs in such a page can read what the page itself can read.</li>
+    <li>In every page, a small script remembers the item you last right-clicked. It stays in the page until you ask Briefy about it.</li>
+    <li>For a goal you repeat, Briefy can load the site's own data again, signed in as you, and read the answer.</li>
+    <li>When you press "This tab", a starting line in the side panel, or the right-click menu: that page's address and title, the words you selected, and the item you pointed at or the field you are in, with what is written in it.</li>
+    <li>When you turn on recording for a site with <code>/record</code>: everything you do on that site in this browser, in every tab, until you type <code>/record off</code>. This includes what you type, and can include pictures. Only what you type in password fields is replaced by stars.</li>
+  </ul>
+  <h2>Passwords</h2>
+  <p>When Briefy lists the fields of a page, it leaves out what is in a password field. A password can still be read where it is shown as plain text: for example after "show password", in a picture of the page, in a web address, or by code an agent runs in the page.</p>
+  <h2>Where it goes</h2>
+  <ul>
+    <li>To the Briefy program on your computer.</li>
+    <li>From there to the AI provider you set up in Briefy, for example Anthropic or OpenAI, under your own account or key and that provider's terms. If every model you use runs on your own computer, no AI provider gets it. What you type to Briefy, in the chat or as an answer to a question, goes the same way. To sign in to a site, use <code>/login</code>: Briefy does not give that password to the AI.</li>
+    <li>To your own phone, if you paired one: the conversation and the work in it, which can include page text and pictures. It passes through our relay, sealed on your computer, so the relay cannot read it. The relay sees your connection, when messages pass and how big they are. Notifications go through our push service and Apple: their text is sealed, but not technical details such as message numbers, the kind of buttons, counts and times.</li>
+    <li>To Slack or Telegram, if you connected them to Briefy: they receive Briefy's answers, questions and task results, which can quote a page. Slack and Telegram can read them.</li>
+    <li>To the website itself, when Briefy clicks, types or loads something there for you.</li>
+  </ul>
+  <p>The Briefy program, not the extension, also asks briefy.sh whether there is a newer version, and loads a public list of model prices. Nothing from your pages is in those requests.</p>
+  <h2>What is kept, and how to delete it</h2>
+  <ul>
+    <li>In the extension: how to reach Briefy on your computer, that you agreed, the addresses of sites that need a different way of clicking; and, until the browser closes, the last lines of the side panel and the page you named last. Removing the extension deletes them.</li>
+    <li>On your computer, in Briefy's folder (<code>~/.briefy</code>): your conversations and tasks, which can hold page text and pictures; saved goals, with what Briefy typed and the addresses it used; and the newest 20 recordings for each site and project. Deleting that folder deletes what Briefy keeps.</li>
+    <li>A sign-in you save with <code>/login</code> is kept encrypted in that folder. <code>/login forget</code> and the site's name removes it.</li>
+    <li><code>/browser pair</code> writes one small helper file into your browsers' folders. The guide's uninstall steps remove it.</li>
+    <li>The agent tools you use, such as Claude Code or Codex, keep their own history, and work they did stays in your project. Your AI provider keeps what it receives under its own terms.</li>
+  </ul>
+  <h2>Limited use</h2>
+  <p>Briefy's use of information received from Google APIs follows the Chrome Web Store User Data Policy, including its Limited Use requirements. The data is used only to do what you ask Briefy to do in your browser. It is not used for ads or credit decisions, and it is not sold.</p>
+  <h2>Questions</h2>
+  <p>Write to <a href="mailto:vicky@briefy.sh">vicky@briefy.sh</a>. The code is open: <a href="https://github.com/briefydev/Briefy">github.com/briefydev/Briefy</a></p>
+</main>
+
+<footer>
+  <a href="https://github.com/briefydev/Briefy">github.com/briefydev/Briefy</a>
+  <a href="mailto:vicky@briefy.sh">vicky@briefy.sh</a>
+  <a href="https://x.com/briefydev">x.com/briefydev</a>
+</footer>
+</body>
+</html>
